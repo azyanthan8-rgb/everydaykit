@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free, simple online calculators and everyday tools. No sign-up required.">
+<meta name="theme-color" content="#123b35">
+<title>EverydayKit — Free Online Tools</title>
+<style>
+:root{--ink:#172b28;--muted:#61736f;--brand:#126b58;--brand2:#e4f3ed;--paper:#f6f8f5;--line:#e1e9e4;--white:#fff;--accent:#f2b84b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+header{background:#123b35;color:white;padding:17px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:1.2rem;font-weight:850;letter-spacing:-.04em}.logo span{color:#9be0c5}.nav a{font-size:.9rem;text-decoration:none;color:#dcebe5}
+.hero{padding:54px 0 40px;background:linear-gradient(135deg,#123b35,#176b57);color:white}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;letter-spacing:-.055em;max-width:720px;margin:0 0 15px}.hero p{color:#d9eae3;max-width:620px;margin:0 0 22px}.pill{display:inline-block;border:1px solid #6eaa96;border-radius:99px;padding:5px 11px;font-size:.78rem;color:#d9f4e9;margin-bottom:16px}.search{display:flex;max-width:520px;background:white;border-radius:12px;padding:5px}.search input{min-width:0;flex:1;border:0;padding:11px;font:inherit;outline:0}.search button{border:0;background:var(--accent);border-radius:9px;padding:0 17px;font-weight:750;color:#30230b}
+main{padding:34px 0 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{margin:0;font-size:1.45rem;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tool{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px #173d2c08}.tool h3{margin:8px 0 4px;font-size:1.05rem}.tool p{margin:0 0 13px;color:var(--muted);font-size:.88rem}.emoji{width:39px;height:39px;border-radius:12px;background:var(--brand2);display:grid;place-items:center;font-size:1.2rem}.tool button,.action{background:var(--brand);color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.tool button{width:100%}
+.panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:18px;padding:20px;display:none}.panel.show{display:block}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2{margin:0;font-size:1.2rem}.close{border:0;background:#edf2ef;border-radius:8px;padding:7px 11px;cursor:pointer}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8d1;border-radius:9px;padding:11px;font:inherit;background:white}.result{margin-top:14px;background:var(--brand2);padding:13px;border-radius:10px;font-weight:750;min-height:48px;overflow-wrap:anywhere}.note{font-size:.8rem;color:var(--muted);margin-top:8px}.ad-slot{margin:25px 0;border:1px dashed #b8c8bf;background:#eef3ef;border-radius:13px;min-height:94px;display:grid;place-items:center;text-align:center;color:#708078;font-size:.82rem;padding:15px}.ad-slot strong{display:block;color:#4c6259;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.info{margin-top:35px;background:#eaf2ed;border-radius:17px;padding:21px}.info h2{margin:0 0 7px;font-size:1.2rem}.info p{margin:0;color:#50635b;font-size:.92rem}footer{background:#123b35;color:#dcebe5;padding:25px 0;font-size:.85rem}footer a{color:white}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:42px 0 34px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.section-head{display:block}.nav a{font-size:.8rem}.tool{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">Everyday<span>Kit</span></div><a href="#tools">Explore tools ↓</a></div></header>
+<section class="hero"><div class="wrap"><span class="pill">100% free · No sign-up</span><h1>Small tools. Everyday answers.</h1><p>Quick calculators and handy utilities for study, work and daily life. Use them free on your phone or computer.</p><div class="search"><input id="search" type="search" placeholder="Search tools (e.g. percentage)" aria-label="Search tools"><button onclick="filterTools()">Search</button></div></div></section>
+<main class="wrap" id="tools">
+<div class="section-head"><div><h2>Free online tools</h2><p>Choose a tool to get started.</p></div><span id="count" class="note">5 tools</span></div>
+<div class="grid" id="grid">
+<article class="tool" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage calculator</h3><p>Find a percentage of a number or see what percent one number is of another.</p><button onclick="openTool('percentage')">Open calculator</button></article>
+<article class="tool" data-name="gst calculator"><div class="emoji">₹</div><h3>GST calculator</h3><p>Add or remove GST and see the tax amount and total.</p><button onclick="openTool('gst')">Open calculator</button></article>
+<article class="tool" data-name="emi calculator"><div class="emoji">🏠</div><h3>EMI calculator</h3><p>Estimate monthly loan payments, total interest and repayment.</p><button onclick="openTool('emi')">Open calculator</button></article>
+<article class="tool" data-name="unit converter"><div class="emoji">↔</div><h3>Unit converter</h3><p>Convert kilometres, miles, kilograms, grams, Celsius and Fahrenheit.</p><button onclick="openTool('convert')">Open converter</button></article>
+<article class="tool" data-name="word counter"><div class="emoji">✍️</div><h3>Word counter</h3><p>Count words, characters and sentences in your text.</p><button onclick="openTool('words')">Open counter</button></article>
+</div>
+<section class="panel" id="panel" aria-live="polite"><div class="panel-top"><h2 id="panelTitle">Calculator</h2><button class="close" onclick="closeTool()">Close ✕</button></div><div id="fields"></div><div class="result" id="result">Enter values and calculate.</div><p class="note" id="hint"></p></section>
+<div class="ad-slot"><div><strong>Advertisement space</strong>Ad placements can be added here after your site is approved by an ad network.</div></div>
+<section class="info"><h2>Simple, useful and free</h2><p>EverydayKit is designed to work well on mobile. Results are estimates for general information; double-check important financial or tax decisions with a qualified professional.</p></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> EverydayKit · <a href="mailto:hello@example.com">Contact</a> · <a href="#privacy">Privacy</a><p id="privacy">Privacy: This starter site does not ask for an account or intentionally collect the values you enter into its tools. If you add analytics or advertising later, update this notice and obtain any consent required by law.</p></div></footer>
+<script>
+const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+const panel=$('panel'),fields=$('fields'),result=$('result'),hint=$('hint');
+function field(id,label,value='',type='number',step='any'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${value}" ${type==='number'?`step="${step}"`:''}></div>`}
+function openTool(type){panel.classList.add('show');panel.scrollIntoView({behavior:'smooth',block:'start'});result.textContent='Enter values and calculate.';hint.textContent='';let html='',title='';
+if(type==='percentage'){title='Percentage calculator';html=`<div class="fields">${field('a','What is the value?','250')}${field('b','Percentage (%)','10')}</div><button class="action" onclick="calc('percentage')">Calculate</button>`;hint.textContent='Calculates the entered percentage of the value.'}
+if(type==='gst'){title='GST calculator';html=`<div class="fields">${field('a','Amount (₹)','1000')}${field('b','GST rate (%)','18')}<div class="field"><label for="mode">Calculation</label><select id="mode"><option value="add">Add GST</option><option value="remove">Remove GST (price includes GST)</option></select></div></div><button class="action" onclick="calc('gst')">Calculate</button>`;hint.textContent='For estimation only. Confirm the applicable GST rate for your goods or services.'}
+if(type==='emi'){title='EMI calculator';html=`<div class="fields">${field('a','Loan amount (₹)','100000')}${field('b','Annual interest rate (%)','10')}${field('c','Loan term (years)','2')}</div><button class="action" onclick="calc('emi')">Calculate EMI</button>`;hint.textContent='Assumes a fixed monthly rate and equal monthly payments; lender fees are not included.'}
+if(type==='convert'){title='Unit converter';html=`<div class="fields">${field('a','Value','1')}<div class="field"><label for="mode">Conversion</label><select id="mode"><option value="kmmi">Kilometres → miles</option><option value="mikm">Miles → kilometres</option><option value="kg">Kilograms → grams</option><option value="g">Grams → kilograms</option><option value="cf">Celsius → Fahrenheit</option><option value="fc">Fahrenheit → Celsius</option></select></div></div><button class="action" onclick="calc('convert')">Convert</button>`}
+if(type==='words'){title='Word counter';html=`<div class="field" style="margin-top:15px"><label for="words">Paste or type your text</label><textarea id="words" rows="6" placeholder="Start typing..." oninput="calc('words')"></textarea></div><button class="action" onclick="calc('words')">Count text</button>`;hint.textContent='Counts whitespace-separated words and non-space characters.'}
+$('panelTitle').textContent=title;fields.innerHTML=html;if(type==='words')calc('words');}
+function num(id){return Number($(id).value)}
+function calc(type){let out='';
+if(type==='percentage'){let a=num('a'),b=num('b');if(!Number.isFinite(a)||!Number.isFinite(b))return result.textContent='Enter valid numbers.';out=`${b}% of ${a} = ${(a*b/100).toLocaleString(undefined,{maximumFractionDigits:4})}`;}
+if(type==='gst'){let a=num('a'),r=num('b');if(a<0||r<0||!Number.isFinite(a+r))return result.textContent='Enter valid non-negative values.';if($('mode').value==='add'){let tax=a*r/100;out=`GST: ₹${tax.toFixed(2)} · Total: ₹${(a+tax).toFixed(2)}`;}else{let base=a/(1+r/100);out=`Base price: ₹${base.toFixed(2)} · GST included: ₹${(a-base).toFixed(2)}`;}}
+if(type==='emi'){let p=num('a'),annual=num('b'),years=num('c');if(p<=0||annual<0||years<=0||!Number.isFinite(p+annual+years))return result.textContent='Enter a positive loan amount and term, and a valid interest rate.';let n=Math.round(years*12),r=annual/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out=`Monthly EMI: ₹${emi.toFixed(2)} · Total interest: ₹${(emi*n-p).toFixed(2)} · Total repayment: ₹${(emi*n).toFixed(2)}`;}
+if(type==='convert'){let a=num('a'),m=$('mode').value;if(!Number.isFinite(a))return result.textContent='Enter a valid number.';let v,unit;({kmmi:[.621371,'miles'],mikm:[1.609344,'km'],kg:[1000,'grams'],g:[.001,'kg'],cf:[null,'°F'],fc:[null,'°C']});if(m==='kmmi'){v=a*.621371;unit='miles'}if(m==='mikm'){v=a*1.609344;unit='km'}if(m==='kg'){v=a*1000;unit='grams'}if(m==='g'){v=a/1000;unit='kg'}if(m==='cf'){v=a*9/5+32;unit='°F'}if(m==='fc'){v=(a-32)*5/9;unit='°C'}out=`${v.toLocaleString(undefined,{maximumFractionDigits:5})} ${unit}`;}
+if(type==='words'){let t=$('words').value.trim(),words=t?t.split(/\s+/).length:0,chars=t.length,charsNoSpace=t.replace(/\s/g,'').length,sentences=t?((t.match(/[.!?]+(?=\s|$)/g)||[]).length||1):0;out=`Words: ${words} · Characters: ${chars} · Without spaces: ${charsNoSpace} · Sentences: ${sentences}`;}
+result.textContent=out;}
+function closeTool(){panel.classList.remove('show')}
+function filterTools(){let q=$('search').value.trim().toLowerCase(),items=[...document.querySelectorAll('.tool')],shown=0;items.forEach(x=>{let yes=x.dataset.name.includes(q);x.style.display=yes?'':'none';if(yes)shown++});$('count').textContent=shown+' tool'+(shown===1?'':'s');$('tools').scrollIntoView({behavior:'smooth'});}
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')filterTools()});
+</script>
+</body></html>
